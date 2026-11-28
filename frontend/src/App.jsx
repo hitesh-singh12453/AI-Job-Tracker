@@ -23,6 +23,9 @@ function App() {
   const [editingId, setEditingId] = useState(null)
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
+  const [isRegister, setIsRegister] = useState(false)
+  const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
   const [token, setToken] = useState(
     () => localStorage.getItem('token')
   )
@@ -92,6 +95,44 @@ function App() {
       }
     }
   }
+
+
+  const handleRegister = async (e) => {
+    e.preventDefault()
+
+    try {
+      const response = await fetch(`${API_URL}/auth/register`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          password
+        })
+      })
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(data.detail || 'Registration failed')
+      }
+
+      alert('Registration successful! Please login.')
+
+      setIsRegister(false)
+      setName('')
+      setEmail('')
+      setPassword('')
+      setError('')
+
+    } catch (err) {
+      setError(err.message)
+    }
+  }
+
+
   function handleLogout() {
     localStorage.removeItem('token')
     setToken(null)
@@ -341,14 +382,22 @@ function App() {
     (application) => application.status === 'Rejected'
   ).length
 
-  // login screen 
+
+  // Login and Registration screens
   if (token === null) {
     return (
       <div className="login-page">
-        <form className="login-card" onSubmit={handleLogin}>
+        <form
+          className="login-card"
+          onSubmit={isRegister ? handleRegister : handleLogin}
+        >
           <div className="login-header">
             <h1>AI Job Tracker</h1>
-            <p>Welcome back! Sign in to manage your job applications.</p>
+            <p>
+              {isRegister
+                ? 'Create your account to start tracking applications.'
+                : 'Welcome back! Sign in to manage your job applications.'}
+            </p>
           </div>
 
           {error && (
@@ -356,12 +405,29 @@ function App() {
           )}
 
           <div className="login-fields">
-            <label>Username</label>
+            {isRegister && (
+              <>
+                <label>Name</label>
+                <input
+                  type="text"
+                  placeholder="Enter your name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required
+                />
+              </>
+            )}
+
+            <label>Email</label>
             <input
-              type="text"
-              placeholder="Enter your username"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
+              type="email"
+              placeholder="Enter your email"
+              value={isRegister ? email : username}
+              onChange={(e) =>
+                isRegister
+                  ? setEmail(e.target.value)
+                  : setUsername(e.target.value)
+              }
               required
             />
 
@@ -376,11 +442,23 @@ function App() {
           </div>
 
           <button type="submit" className="login-button">
-            Login
+            {isRegister ? 'Register' : 'Login'}
           </button>
 
           <p className="login-footer">
-            AI Job Tracker · Track your career journey
+            {isRegister
+              ? 'Already have an account?'
+              : "Don't have an account?"}{' '}
+            <button
+              type="button"
+              onClick={() => {
+                setIsRegister(!isRegister)
+                setError('')
+                setPassword('')
+              }}
+            >
+              {isRegister ? 'Login' : 'Register'}
+            </button>
           </p>
         </form>
       </div>

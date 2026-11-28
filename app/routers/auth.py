@@ -52,6 +52,8 @@ def register(user_data: UserCreate, db: Session = Depends(get_db)):
 
 @router.post("/login")
 def login( form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
+
+
     existing_user = get_user_by_email(db, form_data.username)
 
     if not existing_user:
