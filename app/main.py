@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from app.database import engine
 from app.routers import auth, applications
 from fastapi.middleware.cors import CORSMiddleware
-
+from app import models
 
 app = FastAPI()
 
