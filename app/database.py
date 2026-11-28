@@ -8,7 +8,9 @@ import os
 # Load environment variables from the .env file
 load_dotenv()
 
-DATABASE_URL = os.getenv("DATABASE_URL")
+from app.core.config import settings
+
+DATABASE_URL = settings.DATABASE_URL
 
 
 # Create the SQLAlchemy engine to connect with PostgreSQL

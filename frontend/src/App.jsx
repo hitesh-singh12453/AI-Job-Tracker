@@ -1,6 +1,7 @@
 
 import { useState, useEffect } from 'react'
 import './App.css'
+const API_URL = import.meta.env.VITE_API_URL
 
 function StatCard({ title, value }) {
   return (
@@ -65,7 +66,7 @@ function App() {
       formData.append('password', password)
 
       const response = await fetch(
-        'http://127.0.0.1:8000/auth/login',
+        `${API_URL}/auth/login`,
         {
           method: 'POST',
           body: formData,
@@ -104,7 +105,7 @@ function App() {
       setLoading(true)
 
       const response = await fetch(
-        'http://127.0.0.1:8000/applications/',
+        `${API_URL}/applications/`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -158,7 +159,7 @@ function App() {
     if (editingId !== null) {
       try {
         const response = await fetch(
-          `http://127.0.0.1:8000/applications/${editingId}`,
+          `${API_URL}/applications/${editingId}`,
           {
             method: 'PUT',
             headers: {
@@ -207,7 +208,7 @@ function App() {
     else {
       try {
         const response = await fetch(
-          'http://127.0.0.1:8000/applications/',
+          `${API_URL}/applications/`,
           {
             method: 'POST',
             headers: {
@@ -278,7 +279,7 @@ function App() {
 
     try {
       const response = await fetch(
-        `http://127.0.0.1:8000/applications/${id}`,
+        `${API_URL}/applications/${id}`,
         {
           method: 'DELETE',
           headers: {
